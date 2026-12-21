@@ -1,0 +1,195 @@
+
+/* =========================================================
+   produit.css — page « Le Produit » (Halo DMX)
+   À charger APRÈS style2.css (qui fournit le fond, le header,
+   le footer, .container et .btn-primary).
+   ========================================================= */
+
+/* ---------- Titres de section (Fonctionnalités, Vocabulaire) ---------- */
+.fonctionnalites > h2,
+.vocabulaire > h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, #ffffff 0%, #b78cff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Légendes et images (partagées par toute la page) ---------- */
+main figure {
+  margin: 0;
+}
+
+main figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+main figcaption {
+  text-align: center;
+  font-size: 14px;
+  color: #8888a0;
+  margin-top: 12px;
+}
+
+/* ---------- 1. Présentation générale ---------- */
+.presentation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 80px 0 60px;
+}
+
+.presentation h1 {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 0%, #b78cff 50%, #7c5cbf 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+}
+
+.presentation p {
+  font-size: 18px;
+  color: #b0b0c8;
+  margin-bottom: 16px;
+}
+
+.presentation p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 2. Fonctionnalités (texte / image en alternance) ---------- */
+.fonctionnalites {
+  padding: 40px 0 0;
+}
+
+.fonctionnalite {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 72px;
+}
+
+/* une fonctionnalité sur deux : l'image passe à gauche */
+.fonctionnalite:nth-of-type(even) figure {
+  order: -1;
+}
+
+.fonctionnalite h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.fonctionnalite p {
+  color: #b0b0c8;
+}
+
+/* ---------- 3. Vocabulaire & usage en concert ---------- */
+.vocabulaire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  padding: 24px 0 40px;
+}
+
+.vocabulaire > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+/* encadré du vocabulaire = même carte que .card de style2.css */
+.definitions {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  transition: border-color 0.3s ease;
+}
+
+.definitions:hover {
+  border-color: rgba(183, 140, 255, 0.2);
+}
+
+.definitions dt {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.definitions dd {
+  margin: 6px 0 24px;
+  font-size: 15px;
+  color: #b0b0c8;
+}
+
+.definitions dd:last-child {
+  margin-bottom: 0;
+}
+
+/* scénario en concert : liste numérotée en pastilles violettes */
+.exemples h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.exemples ol {
+  list-style: none;
+  counter-reset: etape;
+}
+
+.exemples li {
+  counter-increment: etape;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  color: #b0b0c8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.exemples li:last-child {
+  border-bottom: none;
+}
+
+.exemples li::before {
+  content: counter(etape);
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(183, 140, 255, 0.12);
+  color: #b78cff;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* captures de l'interface web, sous les deux colonnes */
+.vocabulaire > figure {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+/* ---------- 4. Bouton final (réutilise .btn-primary et .cta-section) ---------- */
+main .cta-section {
+  padding-bottom: 80px;
+}
