@@ -1,0 +1,137 @@
+/* ---------- Zone principale : texte à gauche, galerie à droite ---------- */
+.accueil {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 16px;
+  padding-bottom: 32px;
+}
+
+.accueil h1 {
+  margin: 0 0 24px;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+
+.accent {
+  color: #ffab1a;
+}
+
+
+.accueil h2 {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.accueil h2::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-bottom: 20px;
+  background: #ffab1a;
+  border-radius: 2px;
+}
+
+.accueil p {
+  margin: 0;
+  color: #cfcfd8;
+}
+
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #840fc9;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid #840fc9;
+  border-radius: 8px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  background: #a23ae6;
+  border-color: #a23ae6;
+}
+
+.btn-contour {
+  background: transparent;
+  border-color: #f2f2f5;
+  color: #f2f2f5;
+}
+
+.btn-contour:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #f2f2f5;
+}
+
+
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  height: 580px;
+  overflow: hidden;
+  /* fondu en haut et en bas */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+.colonne {
+  height: 100%;
+  overflow: hidden;
+}
+
+.piste {
+  display: flex;
+  flex-direction: column;
+  animation: defile-haut 45s linear infinite;
+}
+
+.colonne-bas .piste {
+  animation-name: defile-bas;
+  animation-duration: 60s;
+}
+
+
+.piste img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.galerie:hover .piste {
+  animation-play-state: paused;
+}
+
+@keyframes defile-haut {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+@keyframes defile-bas {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piste {
+    animation: none;
+  }
+}

@@ -1,0 +1,69 @@
+/* =========================================================
+   commun.css — éléments partagés entre les pages
+   (menu, boutons d'action)
+   À charger APRÈS style.css ou style2.css.
+   ========================================================= */
+
+/* ---------- Menu : même style que la page Caractéristiques ---------- */
+header nav ul {
+  gap: 8px;
+}
+
+header nav a {
+  display: inline-block;
+  padding: 8px 16px;
+  color: #c0c0d0;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+
+header nav a:hover {
+  color: #fff;
+  background: rgba(183, 140, 255, 0.1);
+}
+
+/* page en cours (placé après :hover pour rester en violet) */
+header nav a[aria-current="page"],
+header nav a.active {
+  color: #b78cff;
+  background: rgba(183, 140, 255, 0.12);
+}
+
+/* ---------- Boutons d'action ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #840fc9;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid #840fc9;
+  border-radius: 8px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  background: #a23ae6;
+  border-color: #a23ae6;
+}
+
+.btn-contour {
+  background: transparent;
+  border-color: #f2f2f5;
+  color: #f2f2f5;
+}
+
+.btn-contour:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #f2f2f5;
+}
